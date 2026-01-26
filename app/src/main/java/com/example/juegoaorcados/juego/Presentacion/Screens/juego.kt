@@ -21,28 +21,37 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.juegoaorcados.juego.Presentacion.viewmodels.JuegoViewModel
 
 
 @Composable
-fun Juego(){
+fun Juego(viewModel: JuegoViewModel= viewModel()){
 
-    var palabraSecreta by remember { mutableStateOf("KOTLIN") }
+    var palabraSecreta by remember { mutableStateOf("KOkLIN") }
     var letrasUsadas by remember { mutableStateOf(setOf<Char>()) }
     var errores by remember { mutableStateOf(0) }
+    var pista by remember { mutableStateOf("Un lengueje de codigo usado para desarrollar apps moviles nativas") }
+
 
     Column(modifier = Modifier
         .fillMaxSize()
-        .background(Color.Black)){
+        .background(Color.Black)
+        ){
         Text(
-            text = "Juego de Ahorcados",
-            fontSize = 30.sp,
-            color = Color.White
+            text = "$pista",
+            fontSize = 20.sp,
+            color = Color.White,
+            modifier = Modifier.padding(top = 20.dp)
         )
 
         Box(
             contentAlignment = Alignment.BottomEnd,
             modifier = Modifier
-                .weight(4f)
+                .weight(3f)
                 .background(color = Color.Gray)
                 .fillMaxWidth()
         ) {
@@ -64,17 +73,28 @@ fun Juego(){
 
         Row(modifier = Modifier
             .weight(2f)
-            .fillMaxWidth()){
+            .fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ){
             palabraSecreta.forEach { letra ->
             val textoVisuals = if (letrasUsadas.contains(letra)) letra.toString() else "_"
-                Text(text = "$textoVisuals", fontSize = 30.sp, color = Color.White)
+                Text(text = "$textoVisuals",
+                    fontSize = 35.sp,
+                    color = Color.White)
             }
         }
 
         val filas = listOf("QWERTYUIOP", "ASDFGHJKLÑ", "ZXCVBNM")
-        Column(modifier = Modifier.weight(4f).padding(8.dp)) {
+        Column(modifier = Modifier
+            .weight(3.5f)
+            .padding(8.dp)) {
             filas.forEach { fila ->
-                Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                Row(modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)///espacio entre botones
+                ) {
                     fila.forEach { letra ->
                         Button(
                             onClick = {
@@ -89,10 +109,16 @@ fun Juego(){
                                 .weight(1f)
                                 .padding(2.dp)
                                 .fillMaxHeight(),
+                            shape = RoundedCornerShape(8.dp),
+                            contentPadding = PaddingValues(0.dp),
                             enabled = !letrasUsadas.contains(letra)
                         ) {
-                            Text(text = letra.toString(), fontSize = 14.sp)
-                        }///hola
+                            Text(
+                                text = letra.toString(),
+                                fontSize = 16.sp,
+                                color = Color.White
+                            )
+                        }
                     }
                 }
             }
