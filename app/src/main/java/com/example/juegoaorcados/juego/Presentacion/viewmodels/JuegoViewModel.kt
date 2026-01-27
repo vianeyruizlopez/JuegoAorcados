@@ -4,7 +4,7 @@ import com.example.juegoaorcados.juego.Domain.Palabra
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-class JuegoViewModel : ViewModel() {///clase base de android que es eso?
+class JuegoViewModel : ViewModel() {
     private var _letrasUsadas = MutableStateFlow("")
     val letrasUsadas =_letrasUsadas.asStateFlow()
 
@@ -21,18 +21,20 @@ class JuegoViewModel : ViewModel() {///clase base de android que es eso?
 
     private val palabras = listOf(
         Palabra("KOTLIN", "Un lengueje de codigo usado para desarrollar"),
-        Palabra("Java", "Mejor lenguaje para aprender POO"),
-        Palabra("Perro", "Animal de 4 patas y cola"),
-        Palabra("Gato", "Animal de 4 patas y pelaje"),
-        Palabra("Python", "Lenguaje de programación de alto nivel"),
-        Palabra("JavaScript", "Lenguaje de programación de uso general"),
-        Palabra("C++", "Lenguaje de programación Estructurada y Orientada a Objetos"),
-        Palabra("C#", "Lenguaje de programación Orientado a Objetos"),
+        Palabra("JAVA", "Mejor lenguaje para aprender POO"),
+        Palabra("PERRO", "Animal de 4 patas y cola"),
+        Palabra("GATO", "Animal de 4 patas y pelaje"),
+        Palabra("PYTHON", "Lenguaje de programación de alto nivel"),
+        Palabra("JAVASCRIPT", "Lenguaje de programación de uso general"),
         Palabra("PHP", "Lenguaje de programación de uso general"),
-        Palabra("Tacos", "Comida de la casa"),
-        Palabra("Pizza", "Comida Italiana"),
-        Palabra("Tamales", "Comida mexicana"),
-        Palabra("pozole", "Comida Tex-Mex")
+        Palabra("TACOS", "Comida de la casa y en taqueria"),
+        Palabra("PIZZAS", "Comida Italiana"),
+        Palabra("TAMALES", "Comida mexicana en una hoja"),
+        Palabra("POZOLE", "Comida mexicana con maiz"),
+        Palabra("MANZANA", "Fruta y logo de computadoras y celulares"),
+        Palabra("PERA", "Fruta verde y jugosa"),
+        Palabra("MELON", "Fruta de pelon"),
+
     )
 init {
     IniciarJuego()

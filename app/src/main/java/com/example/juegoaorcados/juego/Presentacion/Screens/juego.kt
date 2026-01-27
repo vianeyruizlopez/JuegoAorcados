@@ -20,7 +20,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.juegoaorcados.juego.Presentacion.viewmodels.JuegoViewModel
@@ -41,11 +44,6 @@ fun Juego(viewModel: JuegoViewModel= viewModel()){
         .background(Color.Black)
         .padding(16.dp)
         ){
-        Text(
-            text = "$pista",
-            fontSize = 18.sp,
-            color = Color.LightGray
-        )
 
         Box(
             contentAlignment = Alignment.Center,
@@ -69,6 +67,12 @@ fun Juego(viewModel: JuegoViewModel= viewModel()){
                 modifier = Modifier.fillMaxSize()
             )
         }
+        Text(
+            text = "$pista",
+            fontSize = 18.sp,
+            color = Color.LightGray
+        )
+        Spacer(modifier = Modifier.height(16.dp))
 
         Row(
             modifier = Modifier
