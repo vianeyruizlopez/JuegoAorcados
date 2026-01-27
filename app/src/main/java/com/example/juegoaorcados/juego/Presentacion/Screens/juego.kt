@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -20,10 +18,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.juegoaorcados.juego.Presentacion.viewmodels.JuegoViewModel
 
@@ -31,27 +29,28 @@ import com.example.juegoaorcados.juego.Presentacion.viewmodels.JuegoViewModel
 @Composable
 fun Juego(viewModel: JuegoViewModel= viewModel()){
 
-    var palabraSecreta by remember { mutableStateOf("KOkLIN") }
-    var letrasUsadas by remember { mutableStateOf(setOf<Char>()) }
-    var errores by remember { mutableStateOf(0) }
-    var pista by remember { mutableStateOf("Un lengueje de codigo usado para desarrollar apps moviles nativas") }
-
+    val palabraSecreta by viewModel.palabraSecreta.collectAsState()
+    val letrasUsadas by viewModel.letrasUsadas.collectAsState()
+    val errores by viewModel.errores.collectAsState()
+    val pista by viewModel.pista.collectAsState()
+    val gano = viewModel.esGanador()
+    val perdio = viewModel.esPerdedor()
 
     Column(modifier = Modifier
         .fillMaxSize()
         .background(Color.Black)
+        .padding(16.dp)
         ){
         Text(
             text = "$pista",
-            fontSize = 20.sp,
-            color = Color.White,
-            modifier = Modifier.padding(top = 20.dp)
+            fontSize = 18.sp,
+            color = Color.LightGray
         )
 
         Box(
-            contentAlignment = Alignment.BottomEnd,
+            contentAlignment = Alignment.Center,
             modifier = Modifier
-                .weight(3f)
+                .weight(2f)
                 .background(color = Color.Gray)
                 .fillMaxWidth()
         ) {
@@ -71,19 +70,39 @@ fun Juego(viewModel: JuegoViewModel= viewModel()){
             )
         }
 
-        Row(modifier = Modifier
+        Row(
+            modifier = Modifier
             .weight(2f)
             .fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ){
             palabraSecreta.forEach { letra ->
-            val textoVisuals = if (letrasUsadas.contains(letra)) letra.toString() else "_"
-                Text(text = "$textoVisuals",
-                    fontSize = 35.sp,
+            val letraMostrada = letrasUsadas.contains(letra, ignoreCase = true)
+            Text(
+                text= if (letraMostrada) "$letra" else "_",
+                    fontSize = 32.sp,
                     color = Color.White)
             }
         }
+
+        if(gano|| perdio){
+            Column(modifier = Modifier.fillMaxWidth()
+                .padding(vertical = 10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = if (gano) "Ganaste" else "Perdiste: $palabraSecreta",
+                    fontSize = 22.sp,
+                    color =  Color.White)
+                Button(
+                    onClick = { viewModel.IniciarJuego() }
+                ) {
+                    Text(text = "Volver a jugar")
+                }
+            }
+        }
+
 
         val filas = listOf("QWERTYUIOP", "ASDFGHJKLÑ", "ZXCVBNM")
         Column(modifier = Modifier
@@ -97,26 +116,18 @@ fun Juego(viewModel: JuegoViewModel= viewModel()){
                 ) {
                     fila.forEach { letra ->
                         Button(
-                            onClick = {
-                                if (!letrasUsadas.contains(letra)) {
-                                    letrasUsadas =letrasUsadas + letra
-                                    if (!palabraSecreta.contains(letra)) {
-                                        errores++
-                                    }
-                                }
-                            },
+                            onClick = { viewModel.verificarLetraEnPalabra(letra) },
                             modifier = Modifier
                                 .weight(1f)
-                                .padding(2.dp)
+                                .padding( vertical = 2.dp)
                                 .fillMaxHeight(),
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(4.dp),
                             contentPadding = PaddingValues(0.dp),
-                            enabled = !letrasUsadas.contains(letra)
+                            enabled = !letrasUsadas.contains(letra, ignoreCase = true) && !gano && !perdio
                         ) {
                             Text(
                                 text = letra.toString(),
-                                fontSize = 16.sp,
-                                color = Color.White
+                                fontSize = 14.sp
                             )
                         }
                     }
